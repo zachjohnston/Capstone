@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><title>Capstone project | Zachary Johnston</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<nav><a href="index.html">About me</a><a href="project.html" aria-current="page">Capstone project</a><a href="reflection.html">Reflection</a></nav>
+<main>
+<p class="tag">ENGR 499 Capstone, Group ISSC-S2 &middot; Client: AlwaysOn UPS Systems Canada Inc. &middot; Term 1 checkpoint</p>
+<h1>Catching a battery short circuit in 25 microseconds</h1>
+<p class="lead">We are designing a small circuit that spots the start of a dangerous current surge in a backup-power battery bank, fast enough to warn the system's protection before damage is done.</p>
+
+<h2>The story in plain language</h2>
+<p><b>What:</b> a circuit board that watches how fast current is rising on a UPS battery line and raises a digital alarm when the rise looks like a short circuit.</p>
+<p><b>Why:</b> hospitals, ships and factories rely on UPS units to keep power on. A short in the batteries can release about 2 kA. Fuses and breakers take several hundred microseconds to clear it, and sensitive power switches (IGBTs) survive only about 10 &micro;s. An earlier warning gives the protection more time to react.</p>
+<p><b>How:</b> instead of waiting for the current to reach a limit, we measure how quickly it is climbing (di/dt). We are in the design stage. Simulation and prototyping follow in Terms 1 and 2. <span class="todo">[Add your own contribution, 1-2 sentences]</span></p>
+
+<h2>The idea in one picture</h2>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Conceptual graph of current over time. A fault current rises steeply and crosses the detect point early. A normal load step rises gently.">
+<g stroke="currentColor" fill="none" stroke-width="2"><path d="M60 20V260H610" opacity=".5"/>
+<path d="M60 250H190Q200 250 215 240L450 120H610" stroke="#17798A" stroke-width="4"/>
+<path d="M60 250H250L275 40H610" stroke="#E8A200" stroke-width="4"/>
+<path d="M60 60H610" stroke-dasharray="6 6" opacity=".6"/>
+<path d="M262 250V150" stroke-dasharray="4 4" opacity=".6"/></g>
+<g fill="currentColor" font-family="sans-serif" font-size="14"><text x="330" y="52">Fault current</text><text x="420" y="110" >Normal load step</text>
+<text x="70" y="52" font-size="12">Overcurrent limit (existing protection acts here)</text>
+<text x="272" y="195">Slope is too steep: raise alarm</text><text x="610" y="280" text-anchor="end">Time</text><text x="30" y="20">Current</text></g></svg>
+<figcaption>Figure 1. Conceptual sketch, not measured data. A fault makes current climb far faster than a heavy but normal load does, so the slope can flag a fault before the current reaches the limit.</figcaption></figure>
+
+<h3>Where the detector sits</h3>
+<figure><div class="flow"><div>VRLA battery string (295-406 VDC)</div><div>DC feeder to UPS</div><div class="hl">Our di/dt detector (PCB)</div><div>Digital fault signal</div><div>Existing fuse / breaker</div></div>
+<figcaption>Figure 2. The detector only reports a fault. It does not interrupt current itself, so it adds protection without replacing any.</figcaption></figure>
+
+<h2>How the project has evolved</h2>
+<ul class="tl">
+<li><b>Internship origin.</b> A team member began researching short-circuit detection for lithium (LiFePO4) battery packs in autonomous guided vehicles. An inductor-based design was started but left unfinished.</li>
+<li><b>Scope change.</b> To secure an industry client, we moved from AGV lithium packs to lead-acid (VRLA) batteries in UPS systems. That changed voltage, internal resistance and available fault current while keeping the core goal.</li>
+<li><b>Client confirmed (mid-November).</b> Client acquisition ran a month late, so we rebuilt the schedule around the break and the remaining milestones.</li>
+<li><b>Specifications and feedback.</b> Peer review of our design brief pushed us to state clear success measures, feasibility, and budget.</li>
+<li class="next"><b>Next: three design solutions, then three prototype iterations.</b> <span class="todo">[Add sketches, simulation screenshots and photos here as they exist]</span></li></ul>
+
+<h2>For engineers: requirements and landscape</h2>
+<div class="scroll"><table><caption class="tag" style="text-align:left;padding:.4rem 0">Table 1. Evaluation targets</caption>
+<tr><th>Criterion</th><th>Target</th></tr>
+<tr><td>Detection response time</td><td>Under 25 &micro;s from transient onset to fault signal (benchmark, still to be validated)</td></tr>
+<tr><td>False detections</td><td>Zero across 100 tests, including load steps</td></tr>
+<tr><td>Sensitivity</td><td>Minimum detectable rise rate, in A/&micro;s</td></tr>
+<tr><td>Impact on the circuit</td><td>Added resistance, voltage disturbance, power dissipation</td></tr>
+<tr><td>Cost and complexity</td><td>Component cost and count; 00 course budget</td></tr></table></div>
+<br>
+<div class="scroll"><table><caption class="tag" style="text-align:left;padding:.4rem 0">Table 2. Why existing approaches fall short</caption>
+<tr><th>Approach</th><th>Limitation for this project</th></tr>
+<tr><td>Shunt, amplifier, ADC, microcontroller</td><td>Several stages add delay, leaving the fastest faults unprotected</td></tr>
+<tr><td>Shunt with analog comparator</td><td>Acts only after current reaches the threshold</td></tr>
+<tr><td>Fuse</td><td>No early detection; single use</td></tr>
+<tr><td>Rogowski coil</td><td>Cannot measure steady DC; noise-sensitive</td></tr></table></div>
+<figure style="margin-top:1.6rem"><p style="margin:0"><b>Top risks we are managing:</b> a compressed schedule (high), a 25 &micro;s target that filtering delay could miss (high), false alarms from load steps or ripple (high), and bench results that may not carry over to a full UPS (high). Testing stays below 60 VDC for safety.</p>
+<figcaption>Summary of our risk assessment (probability x severity), design brief Section 5.</figcaption></figure>
+
+<h2>Documents</h2>
+<p><span class="todo">[Link to your Term 1 design brief, GitHub repository, and Milestone presentations]</span></p>
+</main></body></html>
